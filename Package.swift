@@ -1,0 +1,79 @@
+// swift-tools-version: 6.4
+import PackageDescription
+
+let package = Package(
+    name: "transcript-dictation",
+    platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
+    products: [
+        .library(name: "Transcript Dictation", targets: ["Transcript Dictation"]),
+        .library(name: "Transcript Dictation Speech", targets: ["Transcript Dictation Speech"]),
+    ],
+    traits: [
+        .trait(
+            name: "Speech",
+            description: "Transcript Dictation Speech: a recording heard on the device by the system's dictation, on Apple platforms"
+        )
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/transcript", branch: "main"),
+        .package(url: "https://github.com/rule-codes/rational", branch: "main"),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/sound", branch: "main", traits: ["File", "Decoding"]),
+    ],
+    targets: [
+        .target(
+            name: "Transcript Dictation",
+            dependencies: [
+                .product(name: "Transcript", package: "transcript"),
+                .product(name: "Rational", package: "rational"),
+                .product(name: "Sound", package: "sound"),
+            ]
+        ),
+        .target(
+            name: "Transcript Dictation Speech",
+            dependencies: [
+                .target(name: "Transcript Dictation"),
+                .product(name: "Transcript", package: "transcript"),
+                .product(name: "Rational", package: "rational"),
+                .product(name: "Path", package: "path"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "Sound", package: "sound"),
+                .product(name: "Sound Decoding", package: "sound"),
+            ]
+        ),
+        .testTarget(
+            name: "Transcript Dictation Tests",
+            dependencies: [
+                .target(name: "Transcript Dictation"),
+                .product(name: "Rational", package: "rational"),
+                .product(name: "Sound", package: "sound"),
+            ]
+        ),
+        .testTarget(
+            name: "Transcript Dictation Speech Tests",
+            dependencies: [
+                .target(name: "Transcript Dictation Speech"),
+                .product(name: "Rational", package: "rational"),
+                .product(name: "Path", package: "path"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "Sound", package: "sound"),
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}
