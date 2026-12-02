@@ -71,20 +71,22 @@
             guard let best = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module], considering: format), best != format else {
                 return buffer
             }
-            guard best.sampleRate == hertz else {
-                throw .unreadable("the dictation hears sound at \(best.sampleRate) ticks a second, not \(hertz)")
-            }
+            let capacity = AVAudioFrameCount((Double(buffer.frameLength) * best.sampleRate / hertz).rounded(.up)) + 64
             guard
                 let converter = AVAudioConverter(from: format, to: best),
-                let output = AVAudioPCMBuffer(pcmFormat: best, frameCapacity: buffer.frameLength)
+                let output = AVAudioPCMBuffer(pcmFormat: best, frameCapacity: capacity)
             else { throw .unreadable("no conversion to \(best)") }
             converter.downmix = true
-            // swift-linter:disable:next do throws for typed catch
-            // REASON: AVAudioConverter throws untyped; its error becomes Error.unreadable.
-            do {
-                try converter.convert(to: output, from: buffer)
-            } catch {
-                throw .unreadable("conversion to \(best) failed: \(error)")
+            // WHY: the piece is handed over once and the stream then ends, so the converter may change its rate too.
+            nonisolated(unsafe) var left: AVAudioPCMBuffer? = buffer
+            var failure: NSError?
+            let status = unsafe converter.convert(to: output, error: &failure) { _, state in
+                defer { unsafe left = nil }
+                unsafe state.pointee = unsafe left == nil ? .endOfStream : .haveData
+                return unsafe left
+            }
+            guard status != .error, failure == nil else {
+                throw .unreadable("conversion to \(best) failed: \(failure.map { "\($0)" } ?? "no reason given")")
             }
             return output
         }
