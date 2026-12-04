@@ -4,6 +4,7 @@
     import RFC_5646
     import Rational
     import Sound
+    import Speech
     import Testing
     import Transcript_Dictation_Speech
 
@@ -11,6 +12,11 @@
         static let dutch: IETF.RFC.`5646`.Tag = {
             do { return try IETF.RFC.`5646`.Tag("nl-NL") } catch { preconditionFailure("nl-NL is a language tag") }
         }()
+
+        /// Whether this machine has the system's dictation for Dutch; a hosted runner has none.
+        static func dictatesDutch() async -> Bool {
+            await DictationTranscriber.supportedLocale(equivalentTo: Locale(identifier: dutch.value)) != nil
+        }
 
         /// `text` spoken by the system's Dutch voice into a recording of its own.
         static func spoken(_ text: Swift.String) throws -> Swift.String {
@@ -24,7 +30,7 @@
             return path
         }
 
-        @Test func `Dutch speech is heard as timed words that align to its script, with its pause`() async throws {
+        @Test(.enabled("the machine has dictation for Dutch") { await `Dictation Speech Tests`.dictatesDutch() }) func `Dutch speech is heard as timed words that align to its script, with its pause`() async throws {
             let script = Transcript.Script("De kat sliep op de mat.\n\nDaarna viel de sneeuw, en de molen draaide langzaam boven het veld.")
             let path = try Self.spoken("De kat sliep op de mat. [[slnc 1500]] Daarna viel de sneeuw, en de molen draaide langzaam boven het veld.")
             defer { try? FileManager.default.removeItem(atPath: path) }
@@ -40,7 +46,7 @@
             #expect(pauses.first?.lowerBound == mat)
         }
 
-        @Test func `a long Dutch reading is heard whole, every sentence at its time`() async throws {
+        @Test(.enabled("the machine has dictation for Dutch") { await `Dictation Speech Tests`.dictatesDutch() }) func `a long Dutch reading is heard whole, every sentence at its time`() async throws {
             let sentences = [
                 "De molenaar liep elke ochtend naar de rivier.",
                 "Daar telde hij de boten die voorbij kwamen.",
