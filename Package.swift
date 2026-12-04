@@ -31,9 +31,28 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Transcript Dictation AVF Audio",
+            dependencies: [
+                .target(name: "Transcript Dictation"),
+                .product(name: "Transcript", package: "transcript"),
+                .product(name: "Rational", package: "rational"),
+                .product(name: "Sound", package: "sound"),
+            ]
+        ),
+        .target(
+            name: "Transcript Dictation CoreMedia",
+            dependencies: [
+                .target(name: "Transcript Dictation"),
+                .product(name: "Transcript", package: "transcript"),
+                .product(name: "Rational", package: "rational"),
+            ]
+        ),
+        .target(
             name: "Transcript Dictation Speech",
             dependencies: [
                 .target(name: "Transcript Dictation"),
+                .target(name: "Transcript Dictation AVF Audio"),
+                .target(name: "Transcript Dictation CoreMedia"),
                 .product(name: "Transcript", package: "transcript"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Path", package: "path"),

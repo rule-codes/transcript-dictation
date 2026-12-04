@@ -1,5 +1,4 @@
 #if Speech && canImport(Speech) && canImport(AVFAudio)
-    import AVFAudio
     public import Path
     public import RFC_5646
     public import Sound_Decoding

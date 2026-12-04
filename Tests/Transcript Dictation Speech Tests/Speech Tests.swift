@@ -8,7 +8,7 @@
     import Testing
     import Transcript_Dictation_Speech
 
-    @Suite struct `Dictation Speech Tests` {
+    @Suite struct `Speech Tests` {
         static let dutch: IETF.RFC.`5646`.Tag = {
             do { return try IETF.RFC.`5646`.Tag("nl-NL") } catch { preconditionFailure("nl-NL is a language tag") }
         }()
@@ -30,7 +30,7 @@
             return path
         }
 
-        @Test(.enabled("the machine has dictation for Dutch") { await `Dictation Speech Tests`.dictatesDutch() }) func `Dutch speech is heard as timed words that align to its script, with its pause`()
+        @Test(.enabled("the machine has dictation for Dutch") { await `Speech Tests`.dictatesDutch() }) func `Dutch speech is heard as timed words that align to its script, with its pause`()
             async throws
         {
             let script = Transcript.Script("De kat sliep op de mat.\n\nDaarna viel de sneeuw, en de molen draaide langzaam boven het veld.")
@@ -48,8 +48,7 @@
             #expect(pauses.first?.lowerBound == mat)
         }
 
-        @Test(.enabled("the machine has dictation for Dutch") { await `Dictation Speech Tests`.dictatesDutch() }) func `a long Dutch reading is heard whole, every sentence at its time`() async throws
-        {
+        @Test(.enabled("the machine has dictation for Dutch") { await `Speech Tests`.dictatesDutch() }) func `a long Dutch reading is heard whole, every sentence at its time`() async throws {
             let sentences = [
                 "De molenaar liep elke ochtend naar de rivier.",
                 "Daar telde hij de boten die voorbij kwamen.",
