@@ -1,7 +1,7 @@
 #if canImport(CoreMedia)
     package import CoreMedia
     package import Rational
-    package import Transcript
+    import Transcript
     package import Transcript_Dictation
 
     extension Transcript.Dictation {

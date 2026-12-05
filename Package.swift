@@ -19,7 +19,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/rational", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
-        .package(url: "https://github.com/rule-codes/sound", branch: "main", traits: ["File", "Decoding"]),
+        .package(url: "https://github.com/rule-codes/sound", branch: "main", traits: ["File", "Path"]),
     ],
     targets: [
         .target(
@@ -56,9 +56,9 @@ let package = Package(
                 .product(name: "Transcript", package: "transcript"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Path", package: "path"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Sound", package: "sound"),
-                .product(name: "Sound Decoding", package: "sound"),
+                .product(name: "Sound AVFoundation", package: "sound"),
             ]
         ),
         .testTarget(
@@ -75,7 +75,7 @@ let package = Package(
                 .target(name: "Transcript Dictation Speech"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Path", package: "path"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Sound", package: "sound"),
             ]
         ),
