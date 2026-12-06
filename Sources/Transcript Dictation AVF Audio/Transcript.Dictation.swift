@@ -25,8 +25,8 @@
             else { throw .unreadable("a piece could not be laid in a buffer") }
             buffer.frameLength = AVAudioFrameCount(end - first)
             let samples = sound.samples
-            (first..<end).forEach { tick in
-                (0..<channels).forEach { channel in
+            for tick in (first..<end) {
+                for channel in (0..<channels) {
                     unsafe data[channel][tick - first] = samples[tick * channels + channel]
                 }
             }
