@@ -6,8 +6,6 @@
     package import Transcript_Dictation
 
     extension Transcript.Dictation {
-        /// One piece of a sound as a buffer in the format that `best` gives for the piece's own format: the piece's
-        /// own buffer when `best` gives no format or that same format, and else the piece converted to it.
         package static func buffer(
             of sound: Signal<Float>,
             over piece: Range<Rational>,

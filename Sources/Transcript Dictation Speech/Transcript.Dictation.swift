@@ -8,7 +8,6 @@
     import Transcript_Dictation_CoreMedia
 
     extension Transcript.Dictation {
-        /// The words heard in one piece of a sound, at their time in the sound.
         static func words(in sound: Signal<Float>, over piece: Range<Rational>, locale: Locale, expecting: [Swift.String]) async throws(Transcript.Dictation.Error) -> [Transcript.Word] {
             let module = DictationTranscriber(
                 locale: locale,
@@ -51,8 +50,6 @@
             }
         }
 
-        /// The words of a result, `offset` seconds later: runs joined up to whitespace, each spanning its first
-        /// run's start to its last run's end, as sure as its least sure run. Runs with no time are left out.
         static func words(in text: AttributedString, after offset: Rational) -> [Transcript.Word] {
             var words: [Transcript.Word] = []
             var pending: (text: Swift.String, start: Rational, end: Rational, confidence: Double?)?

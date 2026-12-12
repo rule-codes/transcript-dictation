@@ -13,12 +13,10 @@
             do { return try IETF.RFC.`5646`.Tag("nl-NL") } catch { preconditionFailure("nl-NL is a language tag") }
         }()
 
-        /// Whether this machine has the system's dictation for Dutch; a hosted runner has none.
         static func dictatesDutch() async -> Bool {
             await DictationTranscriber.supportedLocale(equivalentTo: Locale(identifier: dutch.value)) != nil
         }
 
-        /// `text` spoken by the system's Dutch voice into a recording of its own.
         static func spoken(_ text: Swift.String) throws -> Swift.String {
             let path = FileManager.default.temporaryDirectory.appendingPathComponent("spoken-\(UUID().uuidString).aiff").path
             let say = Process()
