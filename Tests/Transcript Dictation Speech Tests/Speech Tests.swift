@@ -8,7 +8,7 @@
     import Testing
     import Transcript_Dictation_Speech
 
-    @Suite struct `Speech Tests` {
+    @Suite(.timeLimit(.minutes(1))) struct `Speech Tests` {
         static let dutch: IETF.RFC.`5646`.Tag = {
             do { return try IETF.RFC.`5646`.Tag("nl-NL") } catch { preconditionFailure("nl-NL is a language tag") }
         }()
