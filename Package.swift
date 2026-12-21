@@ -53,12 +53,12 @@ let package = Package(
                 .target(name: "Transcript Dictation"),
                 .target(name: "Transcript Dictation AVF Audio"),
                 .target(name: "Transcript Dictation CoreMedia"),
-                .product(name: "Transcript", package: "transcript"),
-                .product(name: "Rational", package: "rational"),
-                .product(name: "Path", package: "path"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "Sound", package: "sound"),
-                .product(name: "Sound AVFoundation", package: "sound"),
+                .product(name: "Transcript", package: "transcript", condition: .when(traits: ["Speech"])),
+                .product(name: "Rational", package: "rational", condition: .when(traits: ["Speech"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Speech"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Speech"])),
+                .product(name: "Sound", package: "sound", condition: .when(traits: ["Speech"])),
+                .product(name: "Sound AVFoundation", package: "sound", condition: .when(traits: ["Speech"])),
             ]
         ),
         .testTarget(
