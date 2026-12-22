@@ -74,8 +74,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Transcript Dictation Speech"),
                 .product(name: "Rational", package: "rational"),
-                .product(name: "Path", package: "path"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Speech"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Speech"])),
                 .product(name: "Sound", package: "sound"),
             ]
         ),
