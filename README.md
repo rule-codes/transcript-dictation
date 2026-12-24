@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/transcript-dictation", branch: "main")`
 - `.product(name: "Transcript Dictation", package: "transcript-dictation")`
-- `.product(name: "Transcript Dictation Speech", package: "transcript-dictation")`
+- `.product(name: "Transcript Dictation Speech", package: "transcript-dictation")`, which needs `traits: ["Speech"]` on the `.package` line
 
 ## Products
 
