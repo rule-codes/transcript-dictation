@@ -71,7 +71,7 @@
                 if var word = pending {
                     word.text += piece
                     word.end = span.end
-                    word.confidence = [word.confidence, confidence].compactMap(\.self).min()
+                    word.confidence = [word.confidence, confidence].lazy.compactMap(\.self).min()
                     pending = word
                 } else {
                     pending = (piece, span.start, span.end, confidence)
