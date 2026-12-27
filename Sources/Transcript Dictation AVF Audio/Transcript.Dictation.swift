@@ -1,5 +1,6 @@
 #if canImport(AVFAudio)
     package import AVFAudio
+    import Lock
     package import Rational
     package import Sound
     package import Transcript
@@ -38,11 +39,11 @@
             else { throw .unreadable("no conversion to \(best)") }
             converter.downmix = true
             // WHY: the piece is handed over once and the stream then ends, so the converter may change its rate too.
-            nonisolated(unsafe) var left: AVAudioPCMBuffer? = buffer
+            let left = Lock<AVAudioPCMBuffer?>(buffer)
             let status = unsafe converter.convert(to: output, error: nil) { _, state in
-                defer { unsafe left = nil }
-                unsafe state.pointee = unsafe left == nil ? .endOfStream : .haveData
-                return unsafe left
+                let next = left.withLock { $0.take() }
+                unsafe state.pointee = next == nil ? .endOfStream : .haveData
+                return next
             }
             guard status != .error else {
                 throw .unreadable("conversion to \(best) failed")

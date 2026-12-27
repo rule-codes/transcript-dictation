@@ -19,6 +19,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/rational", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/lock", branch: "main"),
         .package(url: "https://github.com/rule-codes/sound", branch: "main", traits: ["File", "Path"]),
     ],
     targets: [
@@ -37,6 +38,7 @@ let package = Package(
                 .product(name: "Transcript", package: "transcript"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Sound", package: "sound"),
+                .product(name: "Lock", package: "lock"),
             ]
         ),
         .target(
@@ -65,6 +67,7 @@ let package = Package(
             name: "Transcript Dictation Tests",
             dependencies: [
                 .target(name: "Transcript Dictation"),
+                .target(name: "Transcript Dictation AVF Audio"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Sound", package: "sound"),
             ]
