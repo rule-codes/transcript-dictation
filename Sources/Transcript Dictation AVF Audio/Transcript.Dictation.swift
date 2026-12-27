@@ -38,7 +38,6 @@
                 let output = AVAudioPCMBuffer(pcmFormat: best, frameCapacity: capacity)
             else { throw .unreadable("no conversion to \(best)") }
             converter.downmix = true
-            // WHY: the piece is handed over once and the stream then ends, so the converter may change its rate too.
             let left = Lock<AVAudioPCMBuffer?>(buffer)
             let status = unsafe converter.convert(to: output, error: nil) { _, state in
                 let next = left.withLock { $0.take() }
