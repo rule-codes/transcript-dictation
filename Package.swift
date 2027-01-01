@@ -21,6 +21,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
         .package(url: "https://github.com/rule-codes/sound", branch: "main", traits: ["File", "Path"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -80,6 +81,7 @@ let package = Package(
                 .product(name: "Path", package: "path", condition: .when(traits: ["Speech"])),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Speech"])),
                 .product(name: "Sound", package: "sound"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

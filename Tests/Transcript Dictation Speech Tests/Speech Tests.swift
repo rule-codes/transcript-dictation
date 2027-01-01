@@ -5,10 +5,11 @@
     import Rational
     import Sound
     import Speech
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Transcript_Dictation_Speech
 
-    @Suite(.timeLimit(.minutes(1))) struct `Speech Tests` {
+    @Suite(.hang) struct `Speech Tests` {
         static let dutch: IETF.RFC.`5646`.Tag = {
             do { return try IETF.RFC.`5646`.Tag("nl-NL") } catch { preconditionFailure("nl-NL is a language tag") }
         }()
