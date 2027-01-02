@@ -16,8 +16,6 @@
                 reportingOptions: [],
                 attributeOptions: [.audioTimeRange, .transcriptionConfidence]
             )
-            // swift-linter:disable:next do throws for typed catch
-            // REASON: AssetInventory, AVAudioConverter and SpeechAnalyzer throw untyped; their errors become Error.unreadable.
             do {
                 if let installation = try await AssetInventory.assetInstallationRequest(supporting: [module]) {
                     try await installation.downloadAndInstall()
